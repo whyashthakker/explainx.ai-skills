@@ -3,7 +3,7 @@
 > Canonical product brief: [explainx.ai/llm](https://explainx.ai/llm)  
 > Publisher: AISOLO Technologies Private Limited
 
-First-party agent skills for the ExplainX ecosystem. For the formal design rationale, see [design.md](design.md).
+First-party agent skills for the ExplainX ecosystem. For engineering decisions see [architecture.md](architecture.md). For visual design tokens see [DESIGN.md](DESIGN.md).
 
 ## Purpose
 
@@ -28,6 +28,7 @@ ExplainX.ai is an AI hub combining:
 | Custom agents | [/demo](https://explainx.ai/demo) | Bespoke AI agent development for teams |
 | Skill builder | [/create/skill](https://explainx.ai/create/skill) | Free SKILL.md authoring tool |
 | Blog & courses | [/blog](https://explainx.ai/blog), [/resources](https://explainx.ai/resources) | Guides, bootcamps, on-demand courses |
+| Design systems | [/designs](https://explainx.ai/designs) | DESIGN.md registry for agent-readable UI tokens |
 
 **Skills CLI quick start:** `npx skills init` → browse registry → `npx skills add <source>`
 
@@ -36,12 +37,14 @@ ExplainX.ai is an AI hub combining:
 ```
 explainx.ai-skills/
 ├── README.md                          # Overview, catalog, conventions
-├── design.md                          # Google-style design doc (decisions & rationale)
+├── DESIGN.md                          # Visual design system (Stitch spec — YAML + rationale)
+├── architecture.md                    # Engineering design doc (goals, use cases, decisions)
 └── .agents/skills/
     ├── explainx-skill-discovery/      # Find & install skills from ExplainX registry
     ├── explainx-skills-cli/             # Init, install, publish, manage skills
     ├── explainx-mcp-discovery/          # Find & integrate MCP servers
     ├── explainx-university/             # Enterprise learning platform guidance
+    ├── explainx-ai-learning/            # AI courses, learning paths, free resources
     ├── explainx-custom-agents/          # Custom AI agent development services
     └── bgblur-api-sdk/                  # Partner product skill (existing)
 ```
@@ -98,7 +101,17 @@ skill-name/
 - Guide trial signup at [learn.explainx.ai](https://learn.explainx.ai/)
 - Connect workshop delivery to [corporate training](https://explainx.ai/training) and [curriculum samples](https://explainx.ai/curriculum)
 
-### 5. `explainx-custom-agents`
+### 5. `explainx-ai-learning`
+
+**Triggers:** User asks what AI course to take, how to learn AI, wants a study plan, or needs free AI tutorials and learning paths.
+
+**Responsibilities:**
+- Recommend courses from [explainx.ai/courses](https://explainx.ai/courses) by role and topic
+- Build weekly study plans (beginner, developer, executive)
+- Point to free resources at [explainx.ai/resources](https://explainx.ai/resources) and blog
+- Route enterprise team needs to `explainx-university`
+
+### 6. `explainx-custom-agents`
 
 **Triggers:** User needs bespoke AI agents, enterprise integrations, or production agent architecture.
 
@@ -106,6 +119,14 @@ skill-name/
 - Outline ExplainX custom development offering (architecture, integrations, safety, observability)
 - Distinguish registry (self-serve) vs custom delivery (SLA, integration depth)
 - Route to [explainx.ai/demo](https://explainx.ai/demo) and partnerships@explainx.ai
+
+## Project Docs
+
+| File | Format | Who reads it |
+|------|--------|--------------|
+| [README.md](README.md) | Overview | Humans |
+| [DESIGN.md](DESIGN.md) | Stitch spec (YAML tokens + rationale) | Design agents |
+| [architecture.md](architecture.md) | Google-style engineering design doc | Engineering agents |
 
 ## Conventions
 
@@ -132,6 +153,8 @@ User intent                          → Skill
 "npx skills install"                 → explainx-skills-cli
 "Connect Slack/Notion via MCP"       → explainx-mcp-discovery
 "Train our team on AI"               → explainx-university
+"What AI course should I take?"      → explainx-ai-learning
+"How do I learn AI / MCP / agents?"  → explainx-ai-learning
 "Build a custom AI agent"            → explainx-custom-agents
 "Author/publish a SKILL.md"          → explainx-skills-cli
 "Corporate workshop curriculum"      → explainx-university

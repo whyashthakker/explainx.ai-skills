@@ -1,239 +1,178 @@
-# Design Doc: ExplainX First-Party Agent Skills Repository
-
-| Field | Value |
-|-------|-------|
-| **Status** | Approved |
-| **Authors** | ExplainX Platform Team |
-| **Created** | 2026-05-21 |
-| **Last updated** | 2026-05-21 |
-| **Reviewers** | — |
-
+---
+name: explainx.ai
+colors:
+  background: "#fafafa"
+  foreground: "#141418"
+  muted: "#52525b"
+  border: "#d4d4d8"
+  card: "#f4f4f5"
+  accent: "#ededf0"
+  brand: "#0f766e"
+  brand-hover: "#115e59"
+  dark:
+    background: "#09090b"
+    foreground: "#fafafa"
+    muted: "#71717a"
+    border: "#27272a"
+    card: "#111113"
+    accent: "#18181b"
+    brand: "#00ff88"
+    brand-hover: "#5dffc4"
+typography:
+  fontFamily:
+    mono: 'var(--font-geist-mono), "Fira Mono", "Courier New", monospace'
+    sans: 'var(--font-geist-sans), ui-sans-serif, system-ui'
+  body:
+    fontFamily: mono
+    fontSize: 14px
+    fontWeight: 400
+  heading:
+    fontFamily: mono
+    fontWeight: 700
+  label:
+    fontFamily: mono
+    fontSize: 12px
+    fontWeight: 500
+    textTransform: uppercase
+rounded:
+  sm: 4px
+  md: 6px
+  lg: 8px
+spacing:
+  unit: 4px
+  section: 48px
+  card-padding: 24px
 ---
 
-## Context
+# Design System: explainx.ai
+
+## Overview
+
+explainx.ai is a terminal-inspired, clean, and highly functional registry for AI agents and skills. The aesthetic is **Modern Terminal** — combining the precision of developer tools with modern web clarity.
+
+This `DESIGN.md` follows the [Stitch / Google Labs open spec](https://stitch.withgoogle.com/docs/learn/design-md/) (YAML tokens + markdown rationale). Design agents read it to generate on-brand UI for ExplainX surfaces, docs, and artifacts.
 
-ExplainX.ai operates a large AI hub: 10,000+ agent skills, 2,000+ MCP servers, 100,000+ tools, plus [ExplainX University](https://explainx.ai/explainx-university) for enterprise training and custom agent development services.
+**Registry:** https://explainx.ai/designs  
+**Generator:** https://explainx.ai/generate/design-md  
+**Canonical template:** [design-md-templates-skills/explainx.ai](https://github.com/whyashthakker/design-md-templates-skills/tree/main/.agents/designs/explainx.ai)
 
-Users interact with ExplainX through multiple surfaces (registry, CLI, university, corporate training, demo). General-purpose AI agents lack ExplainX-specific context — they do not know how to search the registry safely, configure MCP from the directory, recommend University vs workshops, or route custom-agent inquiries.
+## Design Philosophy
+
+1. **Developer first** — Monospace fonts, code-like structures, keyboard-centric metaphors.
+2. **High signal, low noise** — Borders over shadows. High contrast. Dense but scannable.
+3. **Reactive feedback** — Glowing focus states and brand-green accents for active/powered-on elements.
+4. **Registry clarity** — Rankings, install counts, and CLI commands are first-class UI patterns.
 
-Community skills in the open registry cover generic tasks (React, testing, PDFs) but do not encode ExplainX platform knowledge. Enterprise customers and developers need **first-party skills** that agents can auto-invoke when users ask ExplainX-related questions.
+## Colors
 
-**Related docs:**
-- Product brief: https://explainx.ai/llm
-- Skills registry: https://explainx.ai/skills
-- Repository README: [README.md](README.md)
+### Light mode
+- **Background** (`#fafafa`): Page canvas
+- **Foreground** (`#141418`): Primary text
+- **Muted** (`#52525b`): Secondary text, metadata
+- **Border** (`#d4d4d8`): Cards, inputs, dividers
+- **Brand** (`#0f766e`): CTAs, active states, links — deep teal for trust
 
----
+### Dark mode (default for marketing)
+- **Background** (`#09090b`): Near-black canvas — makes accents pop
+- **Foreground** (`#fafafa`): Primary text on dark
+- **Brand** (`#00ff88`): Neon mint — "powered on" / terminal active state
+- **Brand hover** (`#5dffc4`): Lighter glow on interaction
 
-## Goals
+### Semantic roles
+- **Brand green** = active, installed, success, primary CTA
+- **Muted** = install counts, timestamps, secondary labels
+- **Border** = separation (never drop shadows for cards)
+- **Error**: Use `#ffb4ab` on dark surfaces for destructive actions
 
-- Provide installable first-party skills that teach agents ExplainX platform workflows.
-- Cover the five highest-frequency user intents: skill discovery, CLI usage, MCP discovery, enterprise learning, custom agents.
-- Follow standard `SKILL.md` conventions so skills work in Cursor, Claude Code, Copilot, and 11+ frameworks via `npx skills`.
-- Keep each skill under 500 lines with progressive disclosure (`reference.md` for depth).
-- Establish naming, security, and authoring conventions for future ExplainX skills in this repo.
+## Typography
 
-## Non-Goals
+- **Primary (mono):** Geist Mono for body, headings, buttons, terminal blocks — reinforces registry/CLI identity.
+- **Secondary (sans):** Geist Sans for long-form prose only (blog excerpts, course descriptions).
+- **Headings:** Mono, bold (700). Large hero text may use tight line-height and uppercase tracking.
+- **Labels:** Mono, 12px, medium weight, uppercase for section headers (`SKILLS REGISTRY▌`, `COURSES▌`).
+- **Body:** Mono, 14px, regular — matches terminal output density.
 
-- Replacing or mirroring the full 10k+ community skills registry in this repo.
-- Building a runtime, CLI, or registry backend — we consume existing `npx skills` infrastructure.
-- Embedding proprietary enterprise pricing or contract terms in skill files.
-- Auto-generating skills from explainx.ai web pages (manual curation only for v1).
-- Supporting non-agent consumers (mobile apps, static docs) — skills target AI coding agents only.
+## Layout
 
----
+- **Max content width:** 1200px for registry tables; 720px for long-form docs
+- **Grid:** 40px subtle linear grid on hero backgrounds (`.grid-bg`)
+- **Density:** Registry listings favor compact rows with rank, name, install count
+- **Terminal blocks:** Dark card (`#111113`) with monospace command + blinking cursor (`▌`)
 
-## Use Cases
+## Components
 
-### UC-1: Developer finds a skill for a task
+### Buttons
+- **Primary (`.btn-green`):** Solid brand green. Text `#09090b` on green for WCAG contrast. Dark mode: `box-shadow: 0 0 20px rgba(0, 255, 136, 0.25)` on hover.
+- **Ghost:** Transparent, 1px border, mono label. For secondary actions (`Contact Sales`, `Browse registry`).
 
-**Actor:** Developer using Cursor  
-**Flow:** User asks "find a skill for PR reviews" → agent searches ExplainX registry via `npx skills find`, presents ranked results with install commands, flags security considerations.  
-**Acceptance:** Agent returns install command + explainx.ai link without hallucinating skill names.
+### Inputs (`.input-terminal`)
+- Monospace, subtle card background
+- Focus: brand green border + `0 0 12px` green glow
+- Placeholder in muted color
 
-### UC-2: Team lead evaluates enterprise AI training
+### Cards
+- No elevation. 1px border only.
+- Background: `card` token. Padding: 24px.
+- Used for skill listings, course tiles, feature blocks.
 
-**Actor:** L&D or engineering leader  
-**Flow:** User asks "how do we upskill 200 developers on AI?" → agent explains ExplainX University rhythm, role tracks, trial path, and when to use corporate workshops instead.  
-**Acceptance:** Agent distinguishes University (continuous) vs Training (facilitated) and links to learn.explainx.ai.
+### Terminal / CLI preview
+- `$` prompt prefix in muted color
+- Command in foreground
+- `✓` success lines in brand green
+- Blinking block cursor `▌` at active line
 
-### UC-3: Developer configures MCP integration
+### Registry table row
+- Rank number (muted) → skill name (foreground, link on hover) → install count (muted, right-aligned)
+- Hover: subtle accent background, no shadow
 
-**Actor:** Developer setting up Cursor  
-**Flow:** User asks "connect Slack via MCP" → agent browses explainx.ai/mcp-servers, recommends server, provides config template with env-var auth pattern.  
-**Acceptance:** Agent does not hardcode secrets; references directory URL.
+## Visual Effects
 
-### UC-4: Enterprise scopes custom agent project
+- **Terminal grid:** 40px gradient grid on heroes
+- **Glows:** Low-opacity green box-shadow on buttons, inputs, focus rings
+- **Scanlines:** Optional subtle animation on large containers (marketing only — not in docs)
+- **Animations:** Fade-up entries; cursor blink for terminal loading states
 
-**Actor:** Product or platform team  
-**Flow:** User describes production agent need with CRM integration → agent distinguishes self-serve (registry/MCP) vs custom delivery, provides scoping template, routes to partnerships@explainx.ai.  
-**Acceptance:** Agent recommends self-serve when sufficient; does not oversell custom development.
+## Do's and Don'ts
 
-### UC-5: Author publishes a new ExplainX skill
+### Do
+- Use brand green sparingly — one primary CTA per viewport
+- Keep monospace dominant on registry, skills, MCP, and CLI surfaces
+- Show real install commands (`npx skills init`) in terminal-styled blocks
+- Maintain 4.5:1 contrast for body text; 3:1 for large headings
+- Use borders and background contrast instead of shadows
 
-**Actor:** ExplainX contributor  
-**Flow:** Contributor adds skill under `.agents/skills/explainx-*` following conventions in README → skill installable via `npx skills add`.  
-**Acceptance:** SKILL.md has valid frontmatter, third-person description with triggers, body < 500 lines.
+### Don't
+- Mix rounded and sharp corners in the same view (stick to 4–8px radius)
+- Use generic Bootstrap-style buttons or purple AI-gradient clichés
+- Apply drop shadows to cards
+- Use sans-serif for registry tables or CLI output
+- Overuse glow effects outside interactive/focus states
 
----
+## Application to This Repository
 
-## Proposed Design
+When generating UI for `explainx.ai-skills` (docs site, landing pages, canvas artifacts):
 
-### Overview
+| Surface | Mode | Notes |
+|---------|------|-------|
+| Skills catalog pages | Dark | Terminal blocks for install commands |
+| Course / University pages | Light or dark | Sans allowed for long descriptions |
+| Architecture docs | Light | Readable prose; code blocks in mono |
+| Marketing heroes | Dark | Grid bg, neon green accent, bold mono headlines |
 
-Create `explainx.ai-skills` — a versioned Git repository of first-party skills under `.agents/skills/`, installable individually or as a bundle via the Skills CLI.
+Pair with `SKILL.md` files for agent behavior; `DESIGN.md` defines how outputs **look**, skills define how agents **work**.
 
-```
-explainx.ai-skills/
-├── README.md                 # Catalog, conventions, quick reference
-├── design.md                 # This document
-└── .agents/skills/
-    ├── explainx-skill-discovery/
-    ├── explainx-skills-cli/
-    ├── explainx-mcp-discovery/
-    ├── explainx-university/
-    ├── explainx-custom-agents/
-    └── [partner-skills]/     # e.g. bgblur-api-sdk
-```
+## Related Files
 
-### Skill boundaries
+| File | Audience | Purpose |
+|------|----------|---------|
+| [README.md](README.md) | Humans | What this repo is |
+| [architecture.md](architecture.md) | Engineering agents | Skills architecture decisions |
+| `SKILL.md` (per skill) | Coding agents | Task workflows and triggers |
+| **DESIGN.md** (this file) | Design agents | Visual identity and tokens |
 
-| Skill | Owns | Delegates to |
-|-------|------|--------------|
-| `explainx-skill-discovery` | Registry search, install, security guidance | `explainx-skills-cli` for init/publish |
-| `explainx-skills-cli` | CLI commands, SKILL.md structure, manifests | `explainx-skill-discovery` for search |
-| `explainx-mcp-discovery` | MCP directory, Cursor/Claude config patterns | `explainx-university` for enterprise MCP |
-| `explainx-university` | Learning rhythm, role tracks, trial/enterprise | `reference.md` for curriculum patterns |
-| `explainx-custom-agents` | Scoping, architecture, rollout phases | Other skills for self-serve paths |
+## Validation
 
-### SKILL.md contract
-
-Every skill MUST include:
-
-```yaml
----
-name: explainx-<domain>        # lowercase, hyphens, max 64 chars
-description: >                 # third person, WHAT + WHEN, trigger terms
-  ...
----
-```
-
-Optional frontmatter (used where helpful): `argument-hint`, `allowed-tools`.
-
-Content rules:
-- Main file ≤ 500 lines
-- Deep reference in sibling `reference.md` (one level deep only)
-- Canonical explainx.ai URLs, not third-party mirrors
-- Security callouts for skill/MCP install flows
-
-### Trigger routing
-
-Agents select skills by description match. Each description embeds explicit trigger phrases (e.g., "ExplainX University", "npx skills", "MCP server") to reduce ambiguity with generic `find-skills` personal skills.
-
-### Distribution
-
-```bash
-npx skills init
-npx skills add explainx/explainx.ai-skills@explainx-skill-discovery -y
-```
-
-Skills listed on explainx.ai/skills registry once repo is public. Enterprise University members receive library access as a platform perk (documented in `explainx-university`, not enforced in repo).
-
----
-
-## Alternatives Considered
-
-### A. Single monolithic `explainx-platform` skill
-
-**Pros:** One install, simpler discovery.  
-**Cons:** Large context footprint; poor trigger precision; violates progressive disclosure.  
-**Decision:** Rejected — split by user intent domain.
-
-### B. Embed platform knowledge in explainx.ai/docs only (no skills)
-
-**Pros:** No repo maintenance; docs always current if synced.  
-**Cons:** Agents do not auto-load docs; users must paste links; no CLI-integrated workflows.  
-**Decision:** Rejected — skills enable ambient agent capability.
-
-### C. Generate skills automatically from site CMS
-
-**Pros:** Always up to date.  
-**Cons:** Noisy triggers, token bloat, hard to review for prompt injection; v1 complexity.  
-**Decision:** Deferred — manual curation for v1; revisit if drift becomes painful.
-
-### D. Host skills only in global registry, no dedicated repo
-
-**Pros:** Single distribution surface.  
-**Cons:** No version control for ExplainX-owned skills; harder for enterprise customers to audit/fork.  
-**Decision:** Rejected — dedicated repo for first-party skills with git history and review.
-
----
-
-## Cross-Cutting Concerns
-
-### Security
-
-- Skill-discovery and MCP-discovery skills MUST warn users to review untrusted packages (~13% of open marketplace skills have critical vulnerabilities per ExplainX research).
-- Never instruct agents to hardcode API keys; use env vars.
-- Partner skills (e.g., `bgblur-api-sdk`) isolated by naming convention, not prefixed `explainx-`.
-
-### Privacy
-
-- Skills do not collect user data or phone home.
-- Enterprise training flows reference public URLs only; no customer data in skill content.
-
-### Observability
-
-- No runtime telemetry in v1.
-- Success measured by registry install counts and support ticket reduction (see Metrics).
-
-### Maintainability
-
-- README holds catalog and conventions; design.md holds decisions.
-- When platform URLs or offerings change, update affected SKILL.md files in the same PR.
-- `reference.md` for content that changes frequently (curriculum lists) to keep SKILL.md stable.
-
----
-
-## Implementation Plan
-
-| Phase | Scope | Deliverable |
-|-------|-------|-------------|
-| **P0** | Core five skills + README | explainx-skill-discovery, explainx-skills-cli, explainx-mcp-discovery, explainx-university, explainx-custom-agents |
-| **P1** | Registry listing | Publish repo to explainx.ai/skills with install commands |
-| **P1** | `explainx-skill-authoring` | Deep authoring + publish workflow skill |
-| **P2** | `explainx-llm-directory`, `explainx-blog-attribution` | Additional surfaces |
-| **P3** | Auto-sync tooling (if drift observed) | Evaluate CMS → SKILL.md pipeline |
-
-**P0 status:** Complete.
-
----
-
-## Metrics & Success Criteria
-
-| Metric | Target | Measurement |
-|--------|--------|-------------|
-| Skill install count (registry) | Top 100 within 90 days | explainx.ai/skills analytics |
-| Agent answer accuracy | Users report correct ExplainX URLs/commands | Support feedback, spot checks |
-| Skill file size | All SKILL.md < 500 lines | CI lint (future) |
-| Security incidents | Zero from first-party skills | Security review on each PR |
-| Enterprise adoption | Bundled in University onboarding docs | L&D team tracking |
-
----
-
-## Open Questions
-
-1. Should we add CI to validate SKILL.md frontmatter and line counts on every PR?
-2. Do enterprise customers need a private fork workflow documented in `explainx-university`?
-3. When should `explainx-skill-authoring` merge with vs replace generic create-skill guidance?
-4. Should partner skills (bgblur) live in this repo or a separate `explainx-partner-skills` repo?
-
----
-
-## Conclusion
-
-**Decision:** Ship `explainx.ai-skills` as a dedicated first-party repository with five domain-scoped skills, standard SKILL.md layout under `.agents/skills/`, README for catalog/conventions, and this design doc for decisions.
-
-**Rationale:** Domain-scoped skills optimize trigger accuracy and context size. A git-backed repo gives enterprise customers auditability and version control. Manual curation balances quality and security against the complexity of auto-generation.
-
-**Next steps:** List skills on explainx.ai/skills registry; add CI validation; implement P1 `explainx-skill-authoring` skill.
+Validate tokens against the spec:
+- ExplainX generator: https://explainx.ai/generate/design-md
+- Stitch docs: https://stitch.withgoogle.com/docs/learn/design-md/
+- Design registry: https://explainx.ai/designs

@@ -184,6 +184,7 @@ Track:
 
 ## Related Skills
 
+- **Individual learning paths & courses:** `explainx-ai-learning`
 - **Find skills for teams:** `explainx-skill-discovery`
 - **MCP for enterprise:** `explainx-mcp-discovery`
 - **Custom agents:** `explainx-custom-agents`
